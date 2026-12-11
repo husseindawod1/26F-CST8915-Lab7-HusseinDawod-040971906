@@ -5,11 +5,15 @@ https://youtu.be/juIAxp9bgrU
 
 ## Whether RabbitMQ is a stateless or stateful application
 
-RabbitMQ is a stateful application.
+RabbitMQ is a stateful application because it needs to be able to hold the information to direct to the queue that requires it, also so messages are not lost even if the consumer is down.
 
 ## The implications of running RabbitMQ without persistent storage
 
+The implications are that the messages would be discarded during recovery after an unexpected event, like a crash or a restart. Non-persistent storage would not survive a node restart. As well, transient or non-persistent queues are deprecated.
+
 ## What happens when the RabbitMQ pod is deleted or restarted
+
+When the RabbitMQ pod is deleted, all the information is lost, nothing is present anymore, and it's unrecoverable. This would be the case during deletion, whether the storage was temporary or persistent. If it is restarted, the message broking system still exists but the information is not there anymore since, in this lab, it does not have persistent storage according to the YAML file.
 
 ## Potential solutions to this problem (research-based)
 
