@@ -16,4 +16,7 @@ The implications are that the messages would be discarded during recovery after 
 When the RabbitMQ pod is deleted, all the information is lost, nothing is present anymore, and it's unrecoverable. This would be the case during deletion, whether the storage was temporary or persistent. If it is restarted, the message broking system still exists but the information is not there anymore since, in this lab, it does not have persistent storage according to the YAML file.
 
 ## Potential solutions to this problem (research-based)
+The potential solution for this problem is to use Persistent Volumes (PVs), so that any data, such as messages in the queue or in different queues, would still be present and would not be lost.
 
+
+## Does using Azure Service Bus solve the issues identified with RabbitMQ Configuration in this Lab?
