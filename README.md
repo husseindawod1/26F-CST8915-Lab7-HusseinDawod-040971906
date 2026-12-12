@@ -20,3 +20,4 @@ The potential solution for this problem is to use Persistent Volumes (PVs), so t
 
 
 ## Does using Azure Service Bus solve the issues identified with RabbitMQ Configuration in this Lab?
+Yes because Azure Service Bus is a fully managed service for message broking that provides reliable messaging capabilities. It has something called namespaces that involves multiple message brokers and within each broker are multiple messaging stores that store any message needed. Namespaces help with maintaining memory so then the fact that RabbitMQ in this lab doesn't involve persistent storage isn't going to be a problem when using Azure Service Bus.
